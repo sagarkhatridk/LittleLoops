@@ -9,7 +9,12 @@ export function FallbackImage({
 }) {
   const [hasError, setHasError] = useState(false);
 
-  if (hasError || !src) {
+  const resolvedSrc =
+    src && src.startsWith('/') && !src.startsWith(import.meta.env.BASE_URL)
+      ? `${import.meta.env.BASE_URL}${src.slice(1)}`
+      : src;
+
+  if (hasError || !resolvedSrc) {
     return (
       <div
         className={`flex items-center justify-center bg-[#EFE5D8] text-[#806D60] text-xs tracking-wider uppercase p-4 text-center ${className}`}
@@ -23,7 +28,7 @@ export function FallbackImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading={loading}
       onError={() => setHasError(true)}
